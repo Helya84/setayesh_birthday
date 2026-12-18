@@ -1,0 +1,1446 @@
+
+/* =========================
+   CUSTOM FONTS
+========================= */
+
+@font-face {
+  font-family: "New Icon Script";
+  src: url("assets/fonts/NewIconScript.otf") format("opentype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Le Jour Serif";
+  src: url("assets/fonts/LeJourSerif.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Red Hat Display";
+  src: url("assets/fonts/RedHatDisplay.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Serif Display";
+  src: url("assets/fonts/DMSerifDisplay.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Shabnam";
+  src: url("assets/fonts/Shabnam.ttf") format("truetype");
+  font-display: swap;
+}
+
+
+/* =========================
+   COLORS
+========================= */
+
+:root {
+  --background: #A6B7C5;
+  --button-color: #647987;
+  --text-color: #252A30;
+}
+
+
+/* =========================
+   GENERAL
+========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background: var(--background);
+  overflow-x: hidden;
+  overflow-y: hidden;
+}
+
+
+/* =========================
+   PAGE SYSTEM
+========================= */
+
+.page {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100svh;
+  min-height: 100svh;
+  overflow: hidden;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1s ease, visibility 1s ease;
+}
+
+.page.active {
+  position: absolute;
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.page.leaving {
+  visibility: visible;
+  opacity: 0;
+  pointer-events: none;
+}
+
+
+/* =========================
+   CORNER DECORATIONS
+========================= */
+
+.corner-art {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 101%;
+  height: 100%;
+  z-index: -1;
+  object-fit: fill;
+  object-position: center;
+  transform: translate(-0.5%, -0.5%);
+  pointer-events: none;
+}
+
+.corner-art-mobile {
+  display: none;
+}
+
+
+/* =========================
+   PAGE ONE
+========================= */
+
+.birthday-cover {
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100svh;
+  min-height: 100svh;
+  padding: 48px 20px;
+  background: var(--background);
+}
+
+.cover-content {
+  width: min(100%, 900px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transform: translateY(-1.5vh);
+}
+
+
+/* =========================
+   BIRTHDAY TEXT
+========================= */
+
+.greeting {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--text-color);
+}
+
+h1 {
+  margin: 0;
+  font-family: "New Icon Script", cursive;
+  font-size: clamp(76px, 11vw, 138px);
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.dedication {
+  margin: 20px 0 0;
+  font-family: "Le Jour Serif", serif;
+  font-size: clamp(17px, 2.45vw, 29px);
+  line-height: 1.2;
+}
+
+.birth-date {
+  margin: 8px 0 0;
+  font-family: "Red Hat Display", sans-serif;
+  font-size: clamp(15px, 1.8vw, 20px);
+  font-weight: 500;
+  letter-spacing: .08em;
+}
+
+
+/* =========================
+   PAGE ONE INTRO ANIMATION
+========================= */
+
+#pageOne .greeting {
+  opacity: 0;
+  transform: translateY(35px);
+  animation: greetingEnter 1.4s ease forwards;
+}
+
+@keyframes greetingEnter {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================
+   OPEN YOUR GIFT BUTTON
+========================= */
+
+.open-gift {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 280px;
+  height: 62px;
+  margin-top: 40px;
+  padding: 0 68px 0 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 8px;
+
+  background: linear-gradient(
+    120deg,
+    rgba(100,121,135,.62),
+    rgba(237,242,245,.38),
+    rgba(100,121,135,.58)
+  );
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  box-shadow:
+    0 8px 25px rgba(37,42,48,.12),
+    inset 0 1px 2px rgba(255,255,255,.55);
+
+  color: #252A30;
+  cursor: pointer;
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition:
+    opacity .9s ease,
+    transform .9s ease,
+    visibility .9s ease,
+    box-shadow .25s ease;
+}
+
+.open-gift.show-button {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.open-gift span {
+  position: relative;
+  z-index: 2;
+  font-family: "DM Serif Display", serif;
+  font-size: 17px;
+  letter-spacing: .055em;
+  white-space: nowrap;
+}
+
+.open-gift img {
+  position: absolute;
+  right: 3px;
+  bottom: -9px;
+  width: 76px;
+  height: 68px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,.12));
+  pointer-events: none;
+}
+
+.open-gift:hover {
+  box-shadow:
+    0 16px 34px rgba(48,65,78,.22),
+    inset 0 1px 0 rgba(255,255,255,.3);
+}
+
+.open-gift:active {
+  transform: scale(.985);
+}
+
+.open-gift:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+
+
+/* =========================
+   PAGE ONE EXIT ANIMATION
+========================= */
+
+#pageOne.exit .greeting {
+  animation: greetingExit 1s ease forwards;
+}
+
+#pageOne.exit .open-gift {
+  opacity: 0;
+  transform: translateY(-15px);
+  pointer-events: none;
+}
+
+@keyframes greetingExit {
+  to {
+    opacity: 0;
+    transform: translateY(-65px);
+  }
+}
+
+
+/* =========================
+   PAGE TWO
+========================= */
+
+.memory-page {
+  isolation: isolate;
+  background: var(--background);
+}
+
+.memory-content {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: 0 5%;
+  direction: ltr;
+}
+
+.memory-collage {
+  position: relative;
+  width: min(690px, 70vw);
+  height: min(650px, 85svh);
+  flex-shrink: 0;
+}
+
+#pageTwo {
+  position: absolute;
+  isolation: isolate;
+}
+
+#pageTwo .corner-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  object-position: center;
+  transform: none;
+  z-index: -1;
+  pointer-events: none;
+}
+
+
+/* =========================
+   CHROME PHOTO FRAMES
+========================= */
+
+.photo {
+  position: absolute;
+  padding: 9px;
+
+  background: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #b7b7b7 16%,
+    #f5f5f5 30%,
+    #858585 48%,
+    #eeeeee 65%,
+    #a0a0a0 82%,
+    #ffffff 100%
+  );
+
+  border: 1px solid rgba(255,255,255,.9);
+
+  box-shadow:
+    0 12px 30px rgba(37,42,48,.22),
+    inset 0 1px 3px rgba(255,255,255,.9);
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+/* FIRST PHOTO */
+
+.photo-one {
+  width: 50.72%;
+  aspect-ratio: 734 / 489;
+  top: 10%;
+  left: 20%;
+  z-index: 2;
+  transform: rotate(-5deg);
+}
+
+
+/* SECOND PHOTO */
+
+.photo-two {
+  width: 43.48%;
+  aspect-ratio: 554 / 327;
+  top: 53.85%;
+  left: 14%;
+  z-index: 3;
+  transform: rotate(5deg);
+}
+
+
+/* SILVER DECORATION */
+
+.silver-decoration {
+  position: absolute;
+  width: 18.12%;
+  height: auto;
+  top: 35.38%;
+  left: 58%;
+  z-index: 4;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+
+/* =========================
+   PAGE TWO ENTRANCE ANIMATION
+========================= */
+
+.photo,
+.silver-decoration {
+  opacity: 0;
+}
+
+#pageTwo.show-memories .photo-one {
+  animation: photoOneEnter 1.2s ease forwards;
+}
+
+#pageTwo.show-memories .photo-two {
+  animation: photoTwoEnter 1.2s ease .55s forwards;
+}
+
+#pageTwo.show-memories .silver-decoration {
+  animation: silverEnter 1.3s ease 1.15s forwards;
+}
+
+@keyframes photoOneEnter {
+  from {
+    opacity: 0;
+    transform: translateY(45px) rotate(-5deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(-5deg);
+  }
+}
+
+@keyframes photoTwoEnter {
+  from {
+    opacity: 0;
+    transform: translateY(45px) rotate(5deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(5deg);
+  }
+}
+
+@keyframes silverEnter {
+  from {
+    opacity: 0;
+    transform: scale(.7) translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+
+/* =========================
+   PAGE TWO CORNER SCALE
+========================= */
+
+#pageTwo > .corner-art-desktop {
+  width: 100%;
+  height: 100%;
+  transform: scale(0.999);
+  transform-origin: center;
+}
+
+@media (max-width: 600px) {
+  #pageTwo > .corner-art-mobile {
+    transform: scale(0.999);
+    transform-origin: center;
+  }
+}
+
+
+/* =========================
+   DESKTOP
+========================= */
+
+@media (min-width: 900px) {
+  .cover-content {
+    transform: translateY(-2vh);
+  }
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+  .birthday-cover {
+    padding: 40px 12px;
+    height: 100svh;
+    min-height: 100svh;
+  }
+
+  #pageOne .corner-art-desktop,
+  #pageTwo .corner-art-desktop {
+    display: none;
+  }
+
+  #pageOne .corner-art-mobile {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    object-position: center;
+    transform: none;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  #pageTwo .corner-art-mobile {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    object-position: center;
+    transform: scale(0.99);
+    transform-origin: center;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .cover-content {
+    width: 100%;
+    max-width: 100%;
+    align-items: center;
+    text-align: center;
+    transform: none;
+  }
+
+  .greeting {
+    width: 100%;
+    align-items: center;
+    text-align: center;
+  }
+
+  h1 {
+    width: 100%;
+    font-size: clamp(48px, 12vw, 72px);
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  .dedication {
+    width: 100%;
+    margin-top: 14px;
+    font-size: clamp(13px, 3.5vw, 18px);
+    text-align: center;
+  }
+
+  .birth-date {
+    margin-top: 7px;
+    font-size: 15px;
+    text-align: center;
+  }
+
+  .open-gift {
+    width: 255px;
+    max-width: 100%;
+    height: 60px;
+    margin-top: 34px;
+  }
+
+  .open-gift span {
+    font-size: 16px;
+  }
+
+  .open-gift img {
+    width: 70px;
+    height: 64px;
+  }
+
+  /* MOBILE PHOTO COLLAGE */
+
+  .memory-content {
+    height: 100svh;
+    min-height: 100svh;
+    padding: 0;
+    align-items: center;
+    direction: ltr;
+  }
+
+  .memory-collage {
+    width: 100%;
+    height: min(560px, 85svh);
+  }
+
+  .photo-one {
+    width: 58%;
+    top: 12%;
+    left: 14%;
+  }
+
+  .photo-two {
+    width: 51%;
+    top: 52%;
+    left: 7%;
+  }
+
+  .silver-decoration {
+    width: 17%;
+    top: 41%;
+    left: 20%;
+  }
+}
+
+
+/* =========================
+   SHORT DESKTOP SCREENS
+========================= */
+
+@media (max-height: 620px) and (min-width: 601px) {
+
+  .birthday-cover {
+    padding-top: 28px;
+    padding-bottom: 28px;
+  }
+
+  h1 {
+    font-size: clamp(72px, 10vw, 112px);
+  }
+
+  .open-gift {
+    margin-top: 25px;
+  }
+
+  .memory-collage {
+    height: 85svh;
+  }
+}
+
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* =========================
+   MAKE A WISH BUTTON
+========================= */
+
+.cake-area {
+  position: absolute;
+  left: 740px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 5;
+}
+
+.wish-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 280px;
+  height: 62px;
+  padding: 0 20px;
+
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 8px;
+
+  background: linear-gradient(
+    120deg,
+    rgba(100,121,135,.62),
+    rgba(237,242,245,.38),
+    rgba(100,121,135,.58)
+  );
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  box-shadow:
+    0 8px 25px rgba(37,42,48,.12),
+    inset 0 1px 2px rgba(255,255,255,.55);
+
+  color: #252A30;
+  font-family: "DM Serif Display", serif;
+  font-size: 17px;
+  letter-spacing: .055em;
+  cursor: pointer;
+
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.wish-button:hover {
+  box-shadow: 0 16px 34px rgba(48,65,78,.22);
+}
+
+.wish-button.hide {
+  opacity: 0;
+  transform: translateY(-15px);
+  pointer-events: none;
+}
+
+
+/* =========================
+   CAKE SCENE
+========================= */
+
+.cake-scene {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 340px;
+  height: 390px;
+
+  transform: translate(-50%, -40%) scale(0.95);
+  opacity: 0;
+  visibility: hidden;
+
+  transition:
+    opacity 1s ease,
+    transform 1s ease,
+    visibility 1s ease;
+}
+
+.cake-scene.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%) scale(1.2);
+}
+
+
+/* =========================
+   CAKE IMAGE
+========================= */
+
+.cake-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 18px rgba(37,42,48,.2));
+}
+
+
+/* =========================
+   ONE MORE THING BUTTON
+========================= */
+
+.next-page-button {
+  position: absolute;
+  top: 50%;
+  left: -150px;
+  transform: translateY(-50%);
+
+  width: 180px;
+  height: 62px;
+
+  border: 1px solid rgba(255,255,255,.65);
+  border-radius: 8px;
+  background: rgba(255,255,255,.18);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  color: #252A30;
+  font-family: "Red Hat Display", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 3px;
+
+  cursor: pointer;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+
+  box-shadow:
+    0 4px 20px rgba(37,42,48,.08),
+    inset 0 1px 2px rgba(255,255,255,.45);
+}
+
+.cake-scene.show ~ .next-page-button {
+  animation: nextButtonEnter 1.2s ease forwards;
+  pointer-events: auto;
+  visibility: visible;
+}
+
+@keyframes nextButtonEnter {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-50% + 20px));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(-50%);
+  }
+}
+
+.next-page-button:hover {
+  background: rgba(255,255,255,.35);
+  box-shadow: 0 6px 24px rgba(37,42,48,.14);
+}
+
+.next-page-button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+
+
+/* =========================
+   GLASS BUTTON EFFECT
+========================= */
+
+.open-gift,
+.wish-button {
+  border: 1px solid rgba(255,255,255,.65);
+  background: rgba(255,255,255,.18);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  box-shadow:
+    0 4px 20px rgba(37,42,48,.08),
+    inset 0 1px 2px rgba(255,255,255,.45);
+}
+
+.open-gift:hover,
+.wish-button:hover {
+  background: rgba(255,255,255,.35);
+
+  box-shadow:
+    0 6px 24px rgba(37,42,48,.14),
+    inset 0 1px 2px rgba(255,255,255,.6);
+}
+
+
+/* =========================
+   MOBILE CAKE
+========================= */
+
+@media (max-width: 600px) {
+
+  .cake-area {
+    left: 50%;
+    top: auto;
+    bottom: 15px;
+    transform: translateX(-50%);
+    width: 100%;
+  }
+
+  .wish-button {
+    width: 240px;
+    height: 55px;
+    font-size: 15px;
+  }
+
+  .cake-scene {
+    transform: translate(-50%, -40%) scale(0.8);
+  }
+
+  .cake-scene.show {
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+
+  .next-page-button {
+    left: 50%;
+    top: auto;
+    bottom: 270px;
+    width: 190px;
+    height: 46px;
+    font-size: 12px;
+    transform: translateX(-50%);
+  }
+
+  .next-page-button:hover {
+    transform: translateX(-50%) scale(1.05);
+  }
+
+  .next-page-button:active {
+    transform: translateX(-50%) scale(.97);
+  }
+}
+
+
+/* =========================
+   PAGE THREE
+========================= */
+
+.letter-page {
+  isolation: isolate;
+  background: var(--background);
+}
+
+#pageThree .corner-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  object-position: center;
+  transform: none;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.letter-content {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#pageThree > .corner-art-desktop {
+  width: 100%;
+  height: 100%;
+  transform: scale(0.999);
+  transform-origin: center;
+}
+
+
+/* MOBILE PAGE THREE */
+
+@media (max-width: 600px) {
+
+  #pageThree .corner-art-desktop {
+    display: none;
+  }
+
+  #pageThree .corner-art-mobile {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    object-position: center;
+    transform: scale(0.99);
+    transform-origin: center;
+    z-index: -1;
+  }
+
+  .letter-content {
+    height: 100svh;
+  }
+}
+
+
+/* =========================
+   PAGE THREE - ENVELOPE
+========================= */
+
+.envelope-wrap {
+  position: relative;
+  width: min(560px, 85vw);
+  height: min(650px, 85svh);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* =========================
+   LETTER PAPER
+========================= */
+
+.letter-paper {
+  position: absolute;
+  z-index: 1;
+  bottom: 80px;
+  left: 50%;
+
+  width: 78%;
+  height: 560px;
+  max-height: 78svh;
+
+  padding: 24px 25px;
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  background: linear-gradient(
+    145deg,
+    #f3f0e9 0%,
+    #e9e5dc 100%
+  );
+
+  border: 1px solid rgba(120,120,120,.2);
+  border-radius: 3px;
+
+  box-shadow: 0 8px 25px rgba(37,42,48,.15);
+
+  transform: translate(-50%, 65%);
+  opacity: 0;
+  visibility: hidden;
+
+  transition:
+    transform 1.5s cubic-bezier(.2,.75,.25,1),
+    opacity .5s ease,
+    visibility .5s ease;
+}
+
+
+/* LETTER TEXT */
+
+.letter-text {
+  direction: rtl;
+  text-align: right;
+  color: #34383d;
+  font-family: "Shabnam", sans-serif;
+  font-size: 12px;
+  line-height: 1.8;
+  opacity: 0;
+  transition: opacity .8s ease .8s;
+}
+
+.letter-text p {
+  margin: 0 0 5px;
+}
+
+.letter-ending {
+  margin-top: 8px !important;
+}
+
+
+/* =========================
+   ENVELOPE IMAGE
+========================= */
+
+.envelope-image {
+  position: absolute;
+  z-index: 2;
+  bottom: 45px;
+  left: 50%;
+
+  width: 100%;
+  height: auto;
+
+  object-fit: contain;
+  transform: translateX(-50%);
+  pointer-events: none;
+
+  filter: drop-shadow(0 15px 20px rgba(37,42,48,.18));
+
+  transition: opacity 1s ease;
+}
+
+
+/* =========================
+   SILVER ELEMENT AND TAP
+========================= */
+
+.envelope-seal {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 165px;
+  transform: translateX(-50%);
+
+  width: 105px;
+  height: 105px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+
+  transition:
+    opacity .5s ease,
+    transform .5s ease;
+}
+
+.envelope-seal img {
+  display: block;
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 5px rgba(37,42,48,.2));
+}
+
+.envelope-seal span {
+  margin-top: -20px;
+  color: #555d64;
+  font-family: "Red Hat Display", sans-serif;
+  font-size: 9px;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+
+.envelope-seal:hover {
+  transform: translateX(-50%) scale(1.06);
+}
+
+.envelope-seal:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 5px;
+  border-radius: 50%;
+}
+
+
+/* =========================
+   OPENED ENVELOPE
+========================= */
+
+.envelope-wrap.opened .envelope-image {
+  opacity: 0;
+}
+
+.envelope-wrap.opened .letter-paper {
+  z-index: 4;
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 8%);
+}
+
+.envelope-wrap.opened .letter-text {
+  opacity: 1;
+}
+
+.envelope-wrap.opened .envelope-seal {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) scale(.7);
+}
+
+
+/* =========================
+   MOBILE ENVELOPE
+========================= */
+
+@media (max-width: 600px) {
+
+  .envelope-wrap {
+    width: 94vw;
+    height: 78svh;
+  }
+
+  .envelope-image {
+    width: 100%;
+    bottom: 75px;
+  }
+
+  .letter-paper {
+    width: 82%;
+    height: 500px;
+    max-height: 72svh;
+    bottom: 105px;
+    padding: 20px 16px;
+  }
+
+  .letter-text {
+    font-size: 11px;
+    line-height: 1.75;
+  }
+
+  .letter-text p {
+    margin-bottom: 4px;
+  }
+
+  .letter-ending {
+    margin-top: 6px !important;
+  }
+
+  .envelope-seal {
+    bottom: 175px;
+    width: 90px;
+    height: 90px;
+  }
+
+  .envelope-seal img {
+    width: 65px;
+    height: 65px;
+  }
+
+  .envelope-seal span {
+    margin-top: -12px;
+    font-size: 8px;
+  }
+}
+
+/* MUSIC BUTTON */
+
+.music-button {
+  display: block;
+  width: fit-content;
+  margin: 22px auto 5px;
+  padding: 10px 30px;
+
+  border: 1px solid #647987;
+  border-radius: 6px;
+
+  color: #ffffff !important;
+  background: #647987 !important;
+
+  font-family: "Red Hat Display", sans-serif;
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-decoration: none !important;
+
+  transition: all .3s ease;
+}
+
+.music-button:hover {
+  background: #465c6b !important;
+  border-color: #465c6b;
+  box-shadow: 0 4px 14px rgba(37,42,48,.15);
+  transform: translateY(-2px);
+}
+
+/* =========================
+   MOBILE PAGE TWO - FINAL LAYOUT
+========================= */
+
+@media (max-width: 600px) {
+
+  #pageTwo .memory-content {
+    position: relative;
+    width: 100%;
+    height: 100svh;
+    min-height: 100svh;
+    padding: 0;
+    display: block;
+    direction: ltr;
+  }
+
+ /* PHOTO COLLAGE */
+
+#pageTwo .memory-collage {
+  position: absolute;
+  top: 7%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  height: 36%;
+}
+
+#pageTwo .photo-one {
+  width: 48%;
+  aspect-ratio: 734 / 489;
+  top: -3%;
+  left: 5%;
+  z-index: 2;
+}
+
+#pageTwo .photo-two {
+  width: 44%;
+  aspect-ratio: 554 / 327;
+  top: 50%;
+  left: 5%;
+  z-index: 3;
+}
+
+  /* SILVER DECORATION */
+
+  #pageTwo .silver-decoration {
+    width: 18.12%;
+    height: auto;
+    top: 30%;
+    left: 43%;
+    z-index: 4;
+  }
+
+  /* CAKE AREA */
+
+  #pageTwo .cake-area {
+    position: absolute;
+    top: 45%;
+    left: 0;
+    bottom: auto;
+    transform: none;
+
+    width: 100%;
+    height: 55%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    z-index: 5;
+  }
+
+  /* MAKE A WISH BUTTON */
+
+  #pageTwo .wish-button {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+
+    width: 220px;
+    height: 48px;
+    margin: 0 auto;
+
+    flex-shrink: 0;
+    font-size: 14px;
+  }
+
+  #pageTwo .wish-button.hide {
+    opacity: 0;
+    transform: translateY(-12px);
+    pointer-events: none;
+  }
+
+  /* CAKE */
+
+  #pageTwo .cake-scene {
+    position: relative;
+    top: auto;
+    left: auto;
+    
+    width: min(340px, 90vw);
+    height: min(360px, 42svh);
+
+    margin-top: 12px;
+
+    transform: scale(.8);
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+      opacity 1s ease,
+      transform 1s ease,
+      visibility 1s ease;
+  }
+
+  #pageTwo .cake-scene.show {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(.8);
+  }
+
+  #pageTwo .cake-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  /* ONE MORE THING */
+
+  #pageTwo .next-page-button {
+    position: relative;
+    top: auto;
+    left: auto;
+    bottom: auto;
+
+    width: 180px;
+    height: 46px;
+
+    margin-top: 5px;
+
+    transform: none;
+    font-size: 11px;
+  }
+
+  #pageTwo .next-page-button:hover {
+    transform: scale(1.05);
+  }
+
+  #pageTwo .next-page-button:active {
+    transform: scale(.97);
+  }
+
+  #pageTwo .cake-scene.show ~ .next-page-button {
+    animation: mobileNextButtonEnter 1s ease forwards;
+    pointer-events: auto;
+    visibility: visible;
+  }
+
+  @keyframes mobileNextButtonEnter {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@media (max-width: 600px) {
+
+  /* SILVER ELEMENT */
+  #pageThree .envelope-seal {
+    bottom: 145px;
+  }
+
+  /* TAP */
+  #pageThree .envelope-seal span {
+    transform: translateY(-8px);
+  }
+
+  /* LETTER */
+  #pageThree .letter-paper {
+    bottom: 75px;
+  }
+
+}
